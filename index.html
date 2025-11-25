@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Surprise Greeting</title>
+    
+    <!-- Google Fonts Import -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Kalam:wght@300;400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hindi-stylish {
+            font-family: 'Kalam', cursive;
+            font-weight: 700;
+        }
+
+        .welcome-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(15px);
+            transition: all 0.8s ease-in-out;
+        }
+        
+        .welcome-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            filter: blur(20px);
+            transform: scale(1.1);
+        }
+        
+        .welcome-heading {
+            font-family: 'Kalam', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255,230,150,0.8);
+            margin-bottom: 30px;
+            text-align: center;
+            line-height: 1.2;
+            animation: floatText 3s ease-in-out infinite;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .tap-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .enter-button {
+            background: #fff;
+            color: #e73c7e;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .enter-button:active { transform: scale(0.95); }
+
+        .main-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .content-container {
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -50%;
+            width: 100%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transform: skewX(-25deg);
+            animation: shine 6s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+        
+        .image-frame {
+            background: #fff;
+            padding: 10px 10px 30px 10px;
+            border-radius: 4px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transform: rotate(-2deg);
+            margin: 10px auto 20px;
+            max-width: 90%;
+            transition: transform 0.3s;
+        }
+        
+        .image-frame:hover { transform: rotate(0deg) scale(1.02); }
+
+        .morning-image {
+            width: 100%;
+            border-radius: 2px;
+            display: block;
+        }
+        
+        .message-text {
+            font-family: 'Kalam', cursive;
+            font-size: 1.4rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            font-weight: 400;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .english-subtext {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-top: 5px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .sender-tag {
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            position: relative;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            text-align: center;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .name-input::placeholder { color: rgba(255,255,255,0.7); }
+        .name-input:focus { 
+            background: rgba(255,255,255,0.4); 
+            border-color: #fff;
+        }
+
+        .share-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s;
+        }
+
+        .share-btn:hover { transform: translateY(-2px); }
+        .share-btn:active { transform: scale(0.98); }
+
+        .controls {
+            position: absolute;
+            top: 20px; right: 20px;
+            display: flex; gap: 10px;
+        }
+
+        .circle-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        
+        #petals-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333; color: #fff;
+            padding: 10px 20px; border-radius: 30px;
+            font-size: 0.9rem; opacity: 0;
+            transition: 0.4s; z-index: 2000;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="fgvs.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="tap-icon">🎁</div>
+        <h1 class="welcome-heading">Hii<br><span style="font-size: 2.5rem; font-family:'Dancing Script';"> Welcome </span></h1>
+        <button id="enter-btn" class="enter-button">Tap to Open</button>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <div class="controls">
+         
+        </div>
+
+        <div class="content-container">
+            <h1 class="main-title">Hello Bachon!</h1>
+            <div class="image-frame">
+                <img src="images.gif" alt="Morning" class="morning-image">
+            </div>
+            <div class="message-text">
+                Kaisa laga Maja aaya
+            </div>
+            <div class="input-group">
+                <input type="text" id="name-input" class="name-input" placeholder="Your Name" value="Xhunter" maxlength="15">
+            </div>
+            <button id="share-btn" class="share-btn">
+                <span>Send on WhatsApp</span> 🚀
+            </button>
+            <div style="margin-top:10px; font-size: 0.8rem; opacity: 0.8;">Tap above to wish your friends</div>
+        </div>
+    </div>
+    
+    <canvas id="petals-canvas"></canvas>
+    <div id="toast" class="toast">Link Copied!</div>
+
+    <script>
+        const colors = ['#FFC7C7', '#FFE2E2', '#FFF', '#FFF4BD'];
+        
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainContent = document.getElementById('main-content');
+        const enterBtn = document.getElementById('enter-btn');
+        const musicBtn = document.getElementById('music-btn');
+        const audio = document.getElementById('bg-music');
+        const nameInput = document.getElementById('name-input');
+        const displayName = document.getElementById('display-name');
+        const shareBtn = document.getElementById('share-btn');
+        const toast = document.getElementById('toast');
+
+        // Enter Logic
+        enterBtn.addEventListener('click', () => {
+            welcomeScreen.classList.add('hidden');
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                mainContent.classList.add('visible');
+                initPetals();
+                playAudio();
+            }, 800);
+        });
+
+        // Audio Logic
+        let isPlaying = false;
+        function playAudio() {
+            audio.volume = 0.5;
+            audio.play().then(() => {
+                isPlaying = true;
+                musicBtn.textContent = '🎵';
+            }).catch(err => console.log("Autoplay prevented, waiting for user interaction"));
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if(isPlaying) {
+                audio.pause();
+                musicBtn.textContent = '🔇';
+            } else {
+                audio.play();
+                musicBtn.textContent = '🎵';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Input Logic
+        nameInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            displayName.textContent = val ? val : 'Someone';
+        });
+
+        // Share Logic
+        shareBtn.addEventListener('click', () => {
+            const sender = nameInput.value || 'Friend';
+            const text = `*Good Morning!* ☀️☕\n\n${sender} ने आपके लिए एक प्यारा सा संदेश भेजा है।\nइसे यहाँ देखें 👇\n`;
+            const url = window.location.href;
+            const fullMsg = encodeURIComponent(text + url);
+            window.open(`https://wa.me/?text=${fullMsg}`, '_blank');
+            showToast("Opening WhatsApp...");
+        });
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Petals Animation
+        function initPetals() {
+            const canvas = document.getElementById('petals-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const petals = [];
+            for(let i=0; i<40; i++) petals.push(createPetal());
+
+            function createPetal() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 5 + 5,
+                    speed: Math.random() * 2 + 1,
+                    sway: Math.random() * 2 - 1,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 2 - 1,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                };
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                petals.forEach((p, i) => {
+                    p.y += p.speed;
+                    p.x += Math.sin(p.angle * Math.PI/180) * 0.5;
+                    p.angle += p.spin;
+                    if(p.y > canvas.height) petals[i] = createPetal();
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle * Math.PI/180);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 5;
+                    ctx.shadowColor = "white";
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size/1.5, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // --- Wake Lock API ---
+        let wakeLock = null;
+        async function requestWakeLock() {
+            try {
+                wakeLock = await navigator.wakeLock.request('screen');
+                console.log('Wake lock active');
+                wakeLock.addEventListener('release', () => console.log('Wake lock released'));
+            } catch(err) {
+                console.error('Wake lock failed:', err);
+            }
+        }
+
+        // Call on page load
+        window.addEventListener('load', () => {
+            requestWakeLock();
+        });
+
+        // --- Visibility Change Handling ---
+        document.addEventListener('visibilitychange', () => {
+            if(document.visibilityState === 'visible' && isPlaying) {
+                audio.play().catch(() => console.log("Audio resume blocked"));
+            }
+        });
+
+    </script>
+</body>
+</html>
